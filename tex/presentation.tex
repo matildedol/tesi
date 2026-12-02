@@ -19,6 +19,7 @@
 
 % --- Bordeaux theme (Madrid layout + bordeaux colours) ---
 \usetheme{Madrid}
+\usefonttheme[onlymath]{serif} % math in the standard LaTeX (Computer Modern) font
 \definecolor{bordeaux}{HTML}{6D071A}
 \definecolor{bordeauxlight}{HTML}{A4243B}
 \definecolor{bordeauxpale}{HTML}{F3E3E6}
@@ -63,47 +64,36 @@
 \begin{frame}{Outline}
     \tableofcontents[currentsection]
 \end{frame}
-\begin{frame}{Motivation}
+
+\begin{frame}[allowframebreaks]{Setting}
   \begin{itemize}
-    \item
+    \item Data-generating random variables. Given a sample space $\Omega$,
+    \[
+    X: \Omega \to \X =\{\bar x_1,\ldots,\bar x_N\}, \qquad Y:\Omega \to \Y = \{1,-1\}, \qquad (X,Y) \sim p
+    \]
+    $p: \X\times\Y \to [0,1]$ joint probability measure.
+    % \item Probability distribution
+    % \[
+    % p: \X\times\Y \to [0,1], \quad p_{j,y}=\Pr[X=\bar x_j,Y=y],\quad p_{j,y}\ge0,\quad \sum_{j=1}^N\sum_{y\in\Y}p_{j,y}=1
+    % \]
+    \item Dataset. Given $n$ i.i.d.\ copies of $X$ and $Y$,
+    \[
+    D = {\left( (X_i,Y_i)\right)}_{i=1}^n
+    \]
+    \item Finite, non-empty hypothesis class
+    \[
+    \hyp \subseteq \{h:\X \to \Y\}
+    \]
+
+    \item Loss function 
+    \[\ell:\Y\times\Y \to \R^+ \]
+    \item True and empirical risks
+    \[
+    R(h) = \expv[\ell(h(X),Y)], \qquad \hat R_D(h) = \frac{1}{n}\sum_{i=1}^n\ell(h(X_i),Y_i)
+    \]
   \end{itemize}
 \end{frame}
 
-\section{Background}
-\begin{frame}{Outline}
-    \tableofcontents[currentsection]
-\end{frame}
-\begin{frame}{Setting}
-  \begin{itemize}
-    \item
-  \end{itemize}
-\end{frame}
-
-\section{Results}
-\begin{frame}{Outline}
-    \tableofcontents[currentsection]
-\end{frame}
-\begin{frame}{Main result}
-  \begin{block}{Theorem}
-  \end{block}
-\end{frame}
-
-\section{Experiments}
-\begin{frame}{Outline}
-    \tableofcontents[currentsection]
-\end{frame}
-\begin{frame}{Experiments}
-\end{frame}
-
-\section{Conclusions}
-\begin{frame}{Outline}
-    \tableofcontents[currentsection]
-\end{frame}
-\begin{frame}{Conclusions}
-  \begin{itemize}
-    \item
-  \end{itemize}
-\end{frame}
 
 \begin{frame}[plain]
   \centering\vfill{\Huge\color{bordeaux} Thank you!}\vfill
