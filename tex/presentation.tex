@@ -1,0 +1,112 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+% math.tex declares theorem environments that beamer already provides: skip its \newtheorem calls
+\let\origtheoremstyle\theoremstyle
+\let\orignewtheorem\newtheorem
+\RenewDocumentCommand{\newtheorem}{s m o m o}{}
+\renewcommand{\theoremstyle}[1]{}
+\input{math.tex}
+\let\newtheorem\orignewtheorem
+\let\theoremstyle\origtheoremstyle
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+
+% --- Bordeaux theme (Madrid layout + bordeaux colours) ---
+\usetheme{Madrid}
+\definecolor{bordeaux}{HTML}{6D071A}
+\definecolor{bordeauxlight}{HTML}{A4243B}
+\definecolor{bordeauxpale}{HTML}{F3E3E6}
+
+\setbeamercolor{palette primary}{bg=bordeaux,fg=white}
+\setbeamercolor{palette secondary}{bg=bordeauxlight,fg=white}
+\setbeamercolor{palette tertiary}{bg=bordeaux,fg=white}
+\setbeamercolor{palette quaternary}{bg=bordeaux,fg=white}
+\setbeamercolor{structure}{fg=bordeaux}
+\setbeamercolor{title}{bg=bordeaux,fg=white}
+\setbeamercolor{frametitle}{bg=bordeaux,fg=white}
+\setbeamercolor{block title}{bg=bordeaux,fg=white}
+\setbeamercolor{block body}{bg=bordeauxpale,fg=black}
+\setbeamercolor{block title alerted}{bg=bordeauxlight,fg=white}
+\setbeamercolor{block body alerted}{bg=bordeauxpale,fg=black}
+\setbeamercolor{block title example}{bg=bordeauxlight,fg=white}
+\setbeamercolor{block body example}{bg=bordeauxpale,fg=black}
+\setbeamercolor{item}{fg=bordeaux}
+\setbeamercolor{alerted text}{fg=bordeauxlight}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hfill{\usebeamercolor[fg]{structure}\usebeamerfont{page number in head/foot}%
+    \ifnum\value{framenumber}>0 \insertframenumber/\inserttotalframenumber\fi}\hspace{1em}\vskip1.5ex}
+\setbeamertemplate{itemize items}[circle]
+
+\title[A modern look at classical gen.\ bounds]{A modern look at classical generalization bounds}
+\author{Matilde Dolfato}
+\institute{}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+\begin{frame}{Outline}
+    \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item
+  \end{itemize}
+\end{frame}
+
+\section{Background}
+\begin{frame}{Outline}
+    \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{Setting}
+  \begin{itemize}
+    \item
+  \end{itemize}
+\end{frame}
+
+\section{Results}
+\begin{frame}{Outline}
+    \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{Main result}
+  \begin{block}{Theorem}
+  \end{block}
+\end{frame}
+
+\section{Experiments}
+\begin{frame}{Outline}
+    \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{Experiments}
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}{Outline}
+    \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{Conclusions}
+  \begin{itemize}
+    \item
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\vfill{\Huge\color{bordeaux} Thank you!}\vfill
+\end{frame}
+
+\end{document}
