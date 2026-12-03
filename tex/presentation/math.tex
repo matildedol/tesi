@@ -1,0 +1,49 @@
+% statements setup 
+\theoremstyle{plain}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{example}[definition]{Example}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{assumption}[definition]{Assumption}
+\newtheorem{fact}[definition]{Fact}
+
+\newenvironment{intuition}[1][Intuition]{\begin{proof}[#1]\renewcommand{\qed}{\relax}}{\topsep0pt\end{proof}}
+
+
+% commands
+% basic 
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\supp}{supp}
+\DeclareMathOperator*{\id}{id}
+\DeclareMathOperator{\imm}{Im}
+
+% common functions
+\newcommand{\expv}{\mathbb{E}} % exp value
+\newcommand{\sgn}[0]{\mathrm{sign}}
+\newcommand{\deriv}[2]{\frac{\de #1}{\de #2}}
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand*\de{\mathop{}\!\,\,\mathrm{d}}
+\newcommand{\1}{\mathbbm{1}}
+\DeclareMathOperator{\Var}{Var}
+
+% letters
+\newcommand{\X}{\mathcal{X}} % space X
+\newcommand{\Y}{\mathcal{Y}} % space Y
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+
+% specific to thesis
+\newcommand{\card}{\vert\mathscr{H}\vert} % |H|
+\newcommand{\LL}{\mathscr{L}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\hyp}{\mathscr{H}}
+\newcommand{\Rad}{\widehat{\mathfrak R}_D}
+\newcommand{\tr}{\mathcal{T}} % true risk
+\newcommand{\emp}{\mathcal{L}} % emp risk
+\newcommand{\gap}{\mathcal{G}} % gap
+\newcommand{\bound}{\mathcal{B}} % bound

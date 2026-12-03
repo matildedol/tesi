@@ -65,32 +65,47 @@
     \tableofcontents[currentsection]
 \end{frame}
 
+\begin{frame}{Background and motivation}
+
+  La mia tesi {\it A modern look at classical generalization bounds} si inserisce nel contesto di capire la capacità di generalizzazione degli algoritmi di machine learning. La letteratura ha posto la questione che la statistica classica riesca a spiegare i misteri di tali algoritmi, e questa tesi cerca di dare una risposta alla domanda posta dalla letteratura se la statistica classica è in grado di spiegare la generalizzazione. 
+  
+\end{frame}
+
+\begin{frame}{Research question}
+
+  Ho studiato alcuni bound di generalizzazione, che sono delle funzioni maggioranti sulla differenza tra l'errore di test e di train di un algoritmo, e li ho testati tramite degli esperimenti sugli alberi decisionali come {\bf funzioni che riproducono il comportamento qualitativo del generalization gap} all'aumentare della complessità del modello e al variare di aspetti strutturali del problema, in particolare il rumore nei dati. 
+  
+\end{frame}
+
 \begin{frame}[allowframebreaks]{Setting}
   \begin{itemize}
     \item Data-generating random variables. Given a sample space $\Omega$,
     \[
     X: \Omega \to \X =\{\bar x_1,\ldots,\bar x_N\}, \qquad Y:\Omega \to \Y = \{1,-1\}, \qquad (X,Y) \sim p
     \]
-    $p: \X\times\Y \to [0,1]$ joint probability measure.
-    % \item Probability distribution
-    % \[
-    % p: \X\times\Y \to [0,1], \quad p_{j,y}=\Pr[X=\bar x_j,Y=y],\quad p_{j,y}\ge0,\quad \sum_{j=1}^N\sum_{y\in\Y}p_{j,y}=1
-    % \]
+    $p: \X\times\Y \to [0,1]$ joint probability measure, $N \approx \infty$. 
+
     \item Dataset. Given $n$ i.i.d.\ copies of $X$ and $Y$,
     \[
     D = {\left( (X_i,Y_i)\right)}_{i=1}^n
     \]
-    \item Finite, non-empty hypothesis class
+    with $n \ll N$. 
+    \item Finite, non-empty hypothesis class % scrivere classe di decision trees
     \[
     \hyp \subseteq \{h:\X \to \Y\}
     \]
 
-    \item Loss function 
+    \item Loss function % scrivere zero-one loss
     \[\ell:\Y\times\Y \to \R^+ \]
-    \item True and empirical risks
+
+    \item ERM % scrivere ERM
+    
+    \item True and empirical risks % scrivere con mia notazione
     \[
-    R(h) = \expv[\ell(h(X),Y)], \qquad \hat R_D(h) = \frac{1}{n}\sum_{i=1}^n\ell(h(X_i),Y_i)
+    \tr(h) = \expv[\ell(h(X),Y)], \qquad \hat R_D(h) = \frac{1}{n}\sum_{i=1}^n\ell(h(X_i),Y_i)
     \]
+
+    % we are interested in finding B(d)
   \end{itemize}
 \end{frame}
 
