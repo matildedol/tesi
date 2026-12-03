@@ -67,13 +67,13 @@
 
 \begin{frame}{Background and motivation}
 
-  La mia tesi {\it A modern look at classical generalization bounds} si inserisce nel contesto di capire la capacità di generalizzazione degli algoritmi di machine learning. La letteratura ha posto la questione che la statistica classica riesca a spiegare i misteri di tali algoritmi, e questa tesi cerca di dare una risposta alla domanda posta dalla letteratura se la statistica classica è in grado di spiegare la generalizzazione. 
+  La mia tesi si inserisce nel contesto di capire la capacità di generalizzazione degli algoritmi di machine learning. La letteratura ha posto la questione che la statistica classica riesca a spiegare i misteri di tali algoritmi, e questa tesi cerca di dare una risposta alla domanda posta dalla letteratura. 
   
 \end{frame}
 
 \begin{frame}{Research question}
 
-  Ho studiato alcuni bound di generalizzazione, che sono delle funzioni maggioranti sulla differenza tra l'errore di test e di train di un algoritmo, e li ho testati tramite degli esperimenti sugli alberi decisionali come {\bf funzioni che riproducono il comportamento qualitativo del generalization gap} all'aumentare della complessità del modello e al variare di aspetti strutturali del problema, in particolare il rumore nei dati. 
+  Ho studiato alcuni bound di generalizzazione, che sono delle funzioni maggioranti sulla differenza tra l'errore di test e di train di un algoritmo, e li ho testati tramite degli esperimenti sugli alberi decisionali in quanto {\bf funzioni che riproducono il comportamento qualitativo del generalization gap} all'aumentare della complessità del modello e al variare di aspetti strutturali del problema, in particolare il rumore nei dati. 
   
 \end{frame}
 
@@ -84,15 +84,17 @@
     X: \Omega \to \X =\{\bar x_1,\ldots,\bar x_N\}, \qquad Y:\Omega \to \Y = \{1,-1\}, \qquad (X,Y) \sim p
     \]
     $p: \X\times\Y \to [0,1]$ joint probability measure, $N \approx \infty$. 
-
+    
     \item Dataset. Given $n$ i.i.d.\ copies of $X$ and $Y$,
     \[
     D = {\left( (X_i,Y_i)\right)}_{i=1}^n
     \]
     with $n \ll N$. 
-    \item Finite, non-empty hypothesis class % scrivere classe di decision trees
+
+    
+    \item Hypothesis classes (binary decision trees). For fixed maximum depths $d\in\N^+$, % scrivere classe di decision trees
     \[
-    \hyp \subseteq \{h:\X \to \Y\}
+    \hyp_d \coloneqq \left\{ h:\X \to \{1,-1\} : \sum_{j=1}^{N-1} \mathbf{1}_{h(\bar x_j) \neq h(\bar x_{j+1})} \le 2^{d}-1 \right\}
     \]
 
     \item Loss function % scrivere zero-one loss
@@ -107,6 +109,36 @@
 
     % we are interested in finding B(d)
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Experimental setting}
+
+\end{frame}
+
+
+\section{Results}
+\begin{frame}{Outline}
+  \tableofcontents[currentsection]
+\end{frame}
+\begin{frame}{A union bound}
+  
+\end{frame}
+
+\begin{frame}{Counting after observing the data}
+  
+\end{frame}
+
+\begin{frame}{Including the effect of noise}
+  
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}{Outline}
+  \tableofcontents[currentsection]
+\end{frame}
+
+\begin{frame}{Limitations}
+  
 \end{frame}
 
 
