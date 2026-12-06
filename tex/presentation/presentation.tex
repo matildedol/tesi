@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,mathtools,mathrsfs}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{appendixnumberbeamer} % backup slides after \appendix are not counted in the main total
 % math.tex declares theorem environments that beamer already provides: skip its \newtheorem calls
 \let\origtheoremstyle\theoremstyle
 \let\orignewtheorem\newtheorem
@@ -61,7 +62,7 @@
 \end{frame}
 
 \section{Introduction}
-\begin{frame}{Outline}
+\begin{frame}[plain,noframenumbering]{Outline}
     \tableofcontents[currentsection]
 \end{frame}
 
@@ -77,38 +78,39 @@
   
 \end{frame}
 
-\begin{frame}[allowframebreaks]{Setting}
+\begin{frame}{Setting}
   \begin{itemize}
     \item Data-generating random variables. Given a sample space $\Omega$,
     \[
     X: \Omega \to \X =\{\bar x_1,\ldots,\bar x_N\}, \qquad Y:\Omega \to \Y = \{1,-1\}, \qquad (X,Y) \sim p
     \]
     $p: \X\times\Y \to [0,1]$ joint probability measure, $N \approx \infty$. 
-    
+
+    \item Hypothesis class. For a fixed maximum depth $d\in\N^+$, % scrivere classe di decision trees
+    \[
+    \hyp_d \coloneqq \left\{ h:\X \to \Y : \sum_{j=1}^{N-1} \mathbf{1}_{h(\bar x_j) \neq h(\bar x_{j+1})} \le 2^{d}-1 \right\}
+    \]
+
     \item Dataset. Given $n$ i.i.d.\ copies of $X$ and $Y$,
     \[
     D = {\left( (X_i,Y_i)\right)}_{i=1}^n
     \]
-    with $n \ll N$. 
+    with $n \ll N$.
+  \end{itemize} 
+  \end{frame}
 
+\begin{frame}{Setting}
+  \begin{itemize}    
+    \item Loss function. % scrivere zero-one loss
+    \[\ell:\Y\times\Y \to \R^+, \qquad \ell(h(x),y) = \mathbf{1}(h(x)\neq y) \]
     
-    \item Hypothesis classes (binary decision trees). For fixed maximum depths $d\in\N^+$, % scrivere classe di decision trees
+    \item True and empirical risks. % scrivere con mia notazione
     \[
-    \hyp_d \coloneqq \left\{ h:\X \to \{1,-1\} : \sum_{j=1}^{N-1} \mathbf{1}_{h(\bar x_j) \neq h(\bar x_{j+1})} \le 2^{d}-1 \right\}
+    \tr(h) \coloneqq \expv[\ell(h(X),Y)],\qquad \emp(h)\coloneqq \frac{1}{n}\sum_{i=1}^n\ell(h(X_i),Y_i)
     \]
-
-    \item Loss function % scrivere zero-one loss
-    \[\ell:\Y\times\Y \to \R^+ \]
-
-    \item ERM % scrivere ERM
-    
-    \item True and empirical risks % scrivere con mia notazione
-    \[
-    \tr(h) = \expv[\ell(h(X),Y)], \qquad \hat R_D(h) = \frac{1}{n}\sum_{i=1}^n\ell(h(X_i),Y_i)
-    \]
-
     % we are interested in finding B(d)
   \end{itemize}
+  We are interested in finding $\bound(d)$
 \end{frame}
 
 \begin{frame}{Experimental setting}
@@ -117,14 +119,32 @@
 
 
 \section{Results}
-\begin{frame}{Outline}
+\begin{frame}[plain,noframenumbering]{Outline}
   \tableofcontents[currentsection]
 \end{frame}
 \begin{frame}{A union bound}
+  \begin{theorem}[Union bound] 
+    \begin{equation}\label{eq: union bound}
+\mathcal G(d)\le 2\sqrt{\frac{\log \vert \hyp_d \vert}{2n}}
+\end{equation}
+  \end{theorem}
+  \begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.4\textwidth]{../outputs/union_bound.png}
+  \caption{}\label{fig: union bound train}
+\end{figure}
   
 \end{frame}
 
-\begin{frame}{Counting after observing the data}
+\begin{frame}{A different way of counting}
+  \begin{block}{Observation}
+    Our learning algorithm does not see all the $N$ observations in $\X$, but only sees a dataset of size $n\ll N$. 
+  \end{block}
+
+  \pause 
+  \center
+  {\color{red} $\star$} Take this into account when counting the number of classifiers! {\color{red} $\star$}
+
   
 \end{frame}
 
@@ -133,17 +153,64 @@
 \end{frame}
 
 \section{Conclusions}
-\begin{frame}{Outline}
+\begin{frame}[plain,noframenumbering]{Outline}
   \tableofcontents[currentsection]
 \end{frame}
 
-\begin{frame}{Limitations}
+\begin{frame}{Conclusions}
+  
+\end{frame}
+\begin{frame}{Limitations and developments}
   
 \end{frame}
 
 
-\begin{frame}[plain]
+\begin{frame}[plain,noframenumbering]
   \centering\vfill{\Huge\color{bordeaux} Thank you!}\vfill
 \end{frame}
+
+% --- backup slides (only if asked) ---
+\appendix
+
+\begin{frame}{Computing the cardinality of the hypothesis class}
+  We want to count the functions represented by decision trees with arbitrary thresholding rule and depth at most $d$ before seeing the data. 
+  \\
+
+  \begin{fact}[Upper bound]\label{fact: cardN}
+    Let $\hyp \subseteq \{h:\X \to \{\pm 1\}\}$ be an hypothesis class and let $\vert \X\vert = N$. Then
+    \[\vert\hyp\vert \le 2^N\]
+    because there are $2^N$ possible binary classifications of the observations in $\X$.
+  \end{fact}
+
+  Moreover, recalling that $\hyp_d$ is the class of piecewise constant functions with at most $2^d$ or $N$ contiguous blocks,
+
+  \begin{equation}\label{eq: card Hd}
+    \vert \hyp_d\vert = 2 \sum_{j = 0}^{\min\{2^d -1, N-1\}}\binom{N-1}{j}
+  \end{equation}
+\end{frame}
+
+\begin{frame}{Proof}
+  The functions in $\hyp_d$ are piecewise constant functions $h:\X\to\{\pm 1\}$ with at most $2^d$ contiguous blocks.
+  \\~\\
+
+  Take a function with $r$ blocks.
+  This is determined by the label in the first block ($2$ options) and the positions of the $r-1$ thresholds, which are chosen among $N-1$ possibilities. Hence, there are $\binom{N-1}{r-1}$ possible choices. Summing over $r=1,\ldots, 2^d$ and imposing $r\le N$ by Fact~\ref{fact: cardN} yields~(\ref{eq: card Hd}).
+\end{frame}
+
+\begin{frame}{Log form}
+  When $N \le 2^d$, 
+  \[
+  2 \sum_{j = 0}^{ N-1}\binom{N-1}{j} = 2^N
+  \] 
+  When $2^d \le N$, Stirling approximation 
+  \[
+  \log \vert\hyp_d\vert \approx (2^d -1) \log\frac{eN}{2^d}.
+  \]
+  Thus,
+  \begin{equation}\label{eq: log Hd}
+  \log \vert\hyp_d\vert \approx \min \left((2^d -1) \log\frac{eN}{2^d}, N\log 2\right)
+  \end{equation}
+\end{frame}
+
 
 \end{document}
