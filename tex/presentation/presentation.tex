@@ -60,14 +60,13 @@
   \titlepage
 \end{frame}
 
-\begin{frame}[plain,noframenumbering]{Outline}
-  \tableofcontents
-\end{frame}
-
-\section{Research context}
 \begin{frame}[plain,noframenumbering]{Research context}
   \centering
   {\it This work has been carried out at the Machine Learning Genoa Center (MaLGa) in Genova, under the scientific supervision of Prof.\ Lorenzo Rosasco, from July to November 2026.}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]{Outline}
+  \tableofcontents
 \end{frame}
 
 \section{Introduction}
@@ -78,30 +77,44 @@
 \begin{frame}{Motivation}
 
   \centering
-  {\bf Can classical statistics explain why machine learning algorithms work?}
+  {\bf Can classical statistics explain why machine learning algorithms generalize well?}
   % La mia tesi si inserisce nel contesto di capire la capacità di generalizzazione degli algoritmi di machine learning. La letteratura ha posto la questione che la statistica classica riesca a spiegare i misteri di tali algoritmi, e questa tesi cerca di dare una risposta alla domanda posta dalla letteratura. 
   
 \end{frame}
 
-\begin{frame}{Approach}
-  \noindent
-    \begin{beamercolorbox}[wd=0.3\textwidth,sep=1em,rounded=true,center]{block body}
-      Study {\bf generalization bounds}
-    \end{beamercolorbox}
+\begin{frame}{Framework}
   \vfill
-  \noindent\hfill
-    \begin{beamercolorbox}[wd=0.4\textwidth,sep=1em,rounded=true,center]{block body}
-      as functions capturing the {\bf qualitative behavior} of the generalization gap as complexity increases
-    \end{beamercolorbox}\hfill\null
+  \begin{columns}[c]
+    \column{0.4\textwidth}
+    \centering  {Study {\bf generalization bounds}}
+    \column{0.08\textwidth}
+    \pause
+    \centering{\Large\color{black} $+$}
+    \column{0.4\textwidth}
+    \centering{ {\bf Qualitative empirical evaluation}}\\ {on decision trees}
+  \end{columns}
   \vfill
-  \noindent\hfill
-    \begin{beamercolorbox}[wd=0.3\textwidth,sep=1em,rounded=true,center]{block body}
-      evaluating them through {\bf experiments} on decision trees
-    \end{beamercolorbox}
+  \pause
+  \centering
+  {\Huge\color{black} $\downarrow$}
   \vfill
-
+  \begin{minipage}{0.75\textwidth}
+    Look for a function that
+    \begin{enumerate}
+      \item {reproduces qualitatively} the generalization gap as complexity increases
+      \item accounts for structural aspects of the learning problem
+    \end{enumerate}
+  \end{minipage}
+  \vfill
+  \pause
+  {\color{bordeaux}$\star$ Get insight into the generalization behavior of decision trees $\star$}
   % Ho studiato alcuni bound di generalizzazione, che sono delle funzioni maggioranti sulla differenza tra l'errore di test e di train di un algoritmo, e li ho testati tramite degli esperimenti sugli alberi decisionali in quanto {\bf funzioni che riproducono il comportamento qualitativo del generalization gap} all'aumentare della complessità del modello e al variare di aspetti strutturali del problema, in particolare il rumore nei dati. 
   
+\end{frame}
+
+\section{Setting and methodology}
+\begin{frame}[plain,noframenumbering]{Outline}
+  \tableofcontents[currentsection]
 \end{frame}
 
 \begin{frame}{Setting}
@@ -117,13 +130,9 @@
     \hyp \subseteq\{h:\X\to\Y\}
     \]
     \vfill
-    \item Loss function.
+    \item Loss function. Zero-one loss
     \[
-    \ell:\Y\times\Y\to\R^+
-    \]
-    Also, let
-    \[
-    \ell_h :\X\times\Y \to {\R^+}, \qquad\ell_h(x,y)\coloneqq \ell(h(x),y)
+    \ell:\Y\times\Y\to\R^+, \quad \ell(h(x),y) = \mathbf 1_{h(x)\neq y}
     \]
   \end{itemize} 
   \end{frame}
@@ -147,15 +156,11 @@
     \]
 \end{frame}
 
-\begin{frame}{Zooming in: binary decision trees under zero-one loss}
-  More specifically, we consider an {\color{bordeaux} hypothesis class of binary decision trees} under the zero-one loss
-  \[
-  \ell_h(x,y) = \mathbf 1_{h(x)\neq y}
-  \]
+\begin{frame}{Zooming in: the case of binary decision trees}
+  We consider the {\color{bordeaux} hypothesis class of functions represented by binary decision trees},
   \vfill
-  For fixed maximum depth $d\in\N^+$, 
   \[
-  \hyp_d \coloneqq \left\{ h:\X \to \Y : \sum_{j=1}^{N-1} \mathbf{1}_{h(\bar x_j) \neq h(\bar x_{j+1})} \le 2^{d}-1 \right\}
+  \hyp_d \coloneqq \left\{ h:\X \to \Y : \sum_{j=1}^{N-1} \mathbf{1}_{h(\bar x_j) \neq h(\bar x_{j+1})} \le 2^{d}-1 \right\}, \quad \text{for }d\in\N^+
   \]
   \vfill
   Hence
@@ -193,11 +198,12 @@
         \State $\emp_t(d) \gets \hat R_{D_t}(\hat h_{D_t,d})$, \quad $\tr_t(d) \gets \hat R_{D_{test}}(\hat h_{D_t,d})$
         \State $\gap_t(d) \gets \tr_t(d) - \emp_t(d)$
       \EndFor
-      \State Average $\emp_t(d),\ \tr_t(d),\ \gap_t(d)$ over $t=1,\ldots,T$
+      \State $\emp(d), \tr(d), \gap(d) \leftarrow$ average $\emp_t(d),\ \tr_t(d),\ \gap_t(d)$ over $t=1,\ldots,T$
     \EndFor
   \end{algorithmic}
   \end{block}
   \vfill
+  Bounds. {\color{bordeaux} Heuristically normalize} the theroetical bounds to obtain $\bound(d)$ 
 \end{frame}
 
 
@@ -206,6 +212,7 @@
   \tableofcontents[currentsection]
 \end{frame}
 
+\subsection{Union Bound}
 \begin{frame}{A first approach}\hypertarget{first}{}
   \begin{theorem}[Union bound]
     Let $\hyp_d$ be the decision trees under the 0-1 loss. Then, for every $d\in\N^+$,
@@ -213,30 +220,14 @@
     \gap(d) \le 2\sqrt{\frac{\log \vert \hyp_d \vert}{2n}} 
     %\eqqcolon \bound_{\text{Union}}(d)
     \]
-      \par\vspace{-0.5em}\hfill\hyperlink{general}{\beamerbutton{$\blacktriangleright$}}
+      \par\vspace{-0.5em}\hfill\hyperlink{proof union}{\beamerbutton{$\blacktriangleright$ Idea of proof}}
+      %\ \hyperlink{general}{\beamerbutton{$\blacktriangleright$ General}}
   \end{theorem}
-
   \vfill
-  {\bf Idea of proof}
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} Hoeffding inequality
-    \column{0.58\textwidth}
-    $\displaystyle \Pr\big[(R-\hat R_D)(h)\ge\varepsilon\big]\le e^{-2n\varepsilon^2}$ \quad for every $h\in\hyp$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} Union bound over $\hyp_d$
-    \column{0.58\textwidth}
-    $\displaystyle \Pr\big[(R-\hat R_D)(\hat h_{D,d})\ge\varepsilon\big]\le \vert\hyp_d\vert\, e^{-2n\varepsilon^2}$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} Tail integration
-    \column{0.58\textwidth}
-    $\displaystyle \gap(d)\le\int_0^\infty \min\{1,\vert\hyp_d\vert e^{-2n\varepsilon^2}\}\de\varepsilon\le 2\sqrt{\frac{\log\vert\hyp_d\vert}{2n}}$
-  \end{columns}
-  \vfill
+  With 
+    \[
+    \vert \hyp_d\vert = 2 \sum_{j = 0}^{\min\{2^d -1, N-1\}}\binom{N-1}{j}
+    \]
 \end{frame}
 
 \begin{frame}{A first approach}
@@ -247,54 +238,67 @@
   \end{figure}
 \end{frame}
 
-\begin{frame}{A different way of counting}\hypertarget{counting0}{}
-  \begin{block}{Observation}
-    Decision trees stop splitting as soon as they reach only {\it pure} leaves
-  \end{block}
+\subsection{Rademacher Bound}
+\begin{frame}{Saturation of generalization gap}\hypertarget{counting0}{}
+  Decision trees stop splitting as soon as all leaves are pure
   \vfill
-  Because $n\ll N$, this happens way earlier than depth $\log_2 N$ 
-  \vfill 
-  Take this into account when counting $\vert\hyp_d\vert$
+\pause
+  $\downarrow$
   \vfill
-  \begin{definition}[Growth function]
-    
-  \end{definition}
+
+  Since $n\ll N$, this happens earlier than depth $\log_2 N$
+  \vfill
+\pause
+  $\downarrow$
+  \vfill
+
+  Idea: count functions {\color{bordeaux} after} the algorithm has seen the data
+
+\end{frame}
+
+\begin{frame}{Introducing the Rademacher complexity}\hypertarget{counting1}{}
+  Let 
+  \[
+    \LL_d \coloneqq \{\ell_h : h\in\hyp_d\}
+    \]
+  \vfill
+  {\color{bordeaux}$\blacktriangleright$ Rademacher complexity:}
+  \[
+    \mathcal R_n(\LL_d) = \expv\Big[\sup_{h\in\hyp_d}\frac1n\sum_{i=1}^n \xi_i\,\ell_h(X_i,Y_i)\Big], \qquad \xi_i \overset{iid}{\sim} \text{Unif}\{\pm1\}
+    \]
+  \vfill
+  {$\blacktriangleright$ Bound the gap in terms of Rademacher:}
+   \[
+    \gap(d) = \expv[\ell_h(X,Y)-\frac{1}{n}\sum \ell_h(X_i,Y_i)]\le 2\,\mathcal R_n(\LL_d)
+    %\eqqcolon \bound_{\text{Rad}}(d)
+    \]
+  \vfill
+  \centering
+  {\color{bordeaux} $\star$ Symmetrization technique $\star$}
 \end{frame}
 
 \begin{frame}{Counting after observing the data}\hypertarget{counting1}{}
-  \begin{definition}[Rademacher complexity]
-    Let
-  \end{definition}
-
-  \begin{theorem}[Rademacher-Massart Bound]
-    Let
-    \par\vspace{-0.5em}\hfill\hyperlink{generalRM}{\beamerbutton{$\blacktriangleright$}}
+  $\blacktriangleright$ Introduce a way to count functions after observing the data (Growth function):
+  \[
+  \Pi_n(\hyp_d) \coloneqq \sup_{(x_1,\ldots,x_n)\in\X} \left\vert\left\{(h(x_1),\ldots,h(x_n)) : h \in\hyp_d\right\}\right\vert
+  \]
+  For $\hyp_d \subseteq \{h:\X \to \{\pm 1\}\}$, it holds: 
+  \[
+  \Pi_n(\hyp_d) \le \min\{\vert\hyp_d\vert, 2^n\}
+  \]
+  \begin{theorem}[Rademacher - Massart Bound]
+    Let $\hyp_d$ be the decision trees under the 0-1 loss. Then, for every $d\in\N^+$,
+    \[
+    \gap(d) \le \min\left\{2\sqrt{\frac{2\log\vert\hyp_d\vert}{n}}, 2\sqrt{2\log 2}\right\} 
+    %\eqqcolon \bound_{\text{Union}}(d)
+    \]
+    \par\vspace{-0.5em}\hfill\hyperlink{proof union}{\beamerbutton{$\blacktriangleright$ Idea of proof}}
+    %\ \hyperlink{general}{\beamerbutton{$\blacktriangleright$ General}}
   \end{theorem}
-
-  {\bf Idea of proof}
-  \vfill
-  \begin{columns}[T]
-    \column{0.30\textwidth} Symmetrization technique
-    \column{0.70\textwidth}
-    $\displaystyle \gap(d)\le\expv\Big[\sup_{h\in\hyp_d}(R-\hat R_D)(h)\Big]\le 2\,\mathcal R_n(\LL)$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.30\textwidth} Massart's lemma
-    \column{0.70\textwidth}
-    $\displaystyle \mathcal R_n(\LL)\le\sqrt{\frac{2\log\expv[N_D(\hyp_d)]}{n}}$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.30\textwidth} Counting
-    \column{0.70\textwidth}
-    $\displaystyle N_D(\hyp_d)\le\min\{\vert\hyp_d\vert,2^n\}$
-  \end{columns}
-  \vfill
 \end{frame}
 
 \begin{frame}{Counting after observing the data}
-  {\color{white} $\bound_{RadMass}(d) = $}
+  {\color{white} $\bound_{RadMass}(d) = O(\min\{2\sqrt{\frac{2\log\vert\hyp_d\vert}{n}}, 2\sqrt{2\log 2}\} )$}
 
   \begin{figure}[h!]
   \centering
@@ -303,9 +307,9 @@
 
 \end{frame}
 
-\begin{frame}{Noise analysis}
-  What happens for different noise levels?
-
+\subsection{Noise Bound}
+\begin{frame}{What happens for different noise levels?}
+  \pause
   \begin{figure}[h!]
   \centering
   \includegraphics[width=0.7\textwidth]{../outputs/radmass_bound_many_noise.png}
@@ -313,38 +317,27 @@
 \end{frame}
 
 \begin{frame}{Dependence on the best risk}\hypertarget{noise}{}
-
-  \begin{theorem}{Noise Bound}
-    
-    \par\vspace{-0.5em}\hfill\hyperlink{generalN}{\beamerbutton{$\blacktriangleright$}}
+  {$\blacktriangleright$ Best risk and Bayes risk:}
+  \[
+  R^*_{\hyp_d} \coloneqq \min_{h\in\hyp_d} R(h), \qquad R^* \coloneqq \inf_{h:\X\to\Y} R(h)
+  \]
+  {$\blacktriangleright$ Best risk decomposition:}
+  \[
+  R^*_{\hyp_d} = \underbrace{R^*}_{\text{Bayes risk}} + \underbrace{(R^*_{\hyp_d} - R^*)}_{\text{approximation error}}
+  \]
+  \begin{theorem}[Noise Bound]\small
+    Let $\hyp_d$ be the decision trees under the 0-1 loss. Then, for every $d\in\N^+$,
+    \[
+    \gap(d) \le 4\sqrt{\frac{R^*_{\hyp_d}\, L_d}{n}} + 20\,\frac{L_d}{n}
+    %\eqqcolon \bound_{\text{Noise}}(d)
+    \]
+    with $R^*_{\hyp_d} = R(h_b) = \min_{h\in\hyp_d} R(h)$ and $L_d = \log\big(4\min\{\vert\hyp_d\vert, 2^{2n}\}\big)+1$
+    \par\vspace{-0.5em}\hfill\hyperlink{proof noise}{\beamerbutton{$\blacktriangleright$ Idea of proof}}\ \hyperlink{generalN}{\beamerbutton{$\blacktriangleright$ General}}
   \end{theorem}
-
-    \vfill
-  {\bf Idea of proof}\small
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} Relative deviation (Chebyshev's ineq)
-    \column{0.58\textwidth}
-    $\displaystyle \Pr\big[\exists h: (R-\hat R_D)(h)>\varepsilon\sqrt{R(h)}\big]\le 2\Pi_{2n}(\hyp)e^{-n\varepsilon^2/16}$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} Bernstein's inequality
-    \column{0.58\textwidth}
-    $\displaystyle \hat R_D(h_b)\le R^*_\hyp+\sqrt{\frac{2R^*_\hyp\log(2/\delta)}{n}}+\frac{2\log(2/\delta)}{3n}$
-  \end{columns}
-  \vfill
-  \begin{columns}[T]
-    \column{0.42\textwidth} \alt<1>{Definition of ERM}{\color{red}Definition of ERM}
-    \column{0.58\textwidth}
-    $\displaystyle \hat R_D(\hat h_D)\le\hat R_D(h_b)$
-  \end{columns}
-  \pause
-  \vfill
-  
 \end{frame}
 
 \begin{frame}{Dependence on the best risk}
+
   {\color{white} $\bound_{Noise}(d) = $}
 
   \begin{figure}[h!]
@@ -358,31 +351,26 @@
   \tableofcontents[currentsection]
 \end{frame}
 
-% \begin{frame}{Conclusions}
-%   Key ingredients we used:
-%   \vfill
-%   {\centering counting after observing the data \hfill + \hfill more advanced concentration results}
-%   \vfill
-%   obtaining a bound that 
-%   \begin{itemize}
-%     \item saturates
-%     \item is sensitive to noise
-%   \end{itemize}
-% \end{frame}
-
-\begin{frame}{A look ahead}
+\begin{frame}{Conclusions}
+Main results obtained:
+\begin{itemize}
+  \item counting {\it after} the algorithm has seen the data $\rightarrow$ the bound {\bf saturates}
+  \item more advanced concentration inequalities $\rightarrow$ {\bf noise-sensitive} bound
+\end{itemize}
+\vfill
   Main limitations:
   \begin{enumerate}
     \item improving the extent to which the bounds capture the gap 
-    \item analysis of ERM vs.\ greedy algorithm
+    \item miscorrispondence of ERM vs.\ greedy algorithm
   \end{enumerate}
-  \vfill
+\end{frame}
 
+\begin{frame}{A look ahead}
   Future developments:
   \begin{enumerate}
     \item localized Rademacher complexity
     \item new measures of complexity
-    \item new algorithms! (nnets, RFF)
+    \item new algorithms! (RFF, nnets)
   \end{enumerate}
 \end{frame}
 

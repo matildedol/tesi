@@ -47,7 +47,6 @@
     \gap(d) \le 2\sqrt{\frac{\log \vert \hyp_d \vert}{2n}} 
     %\eqqcolon \bound_{\text{Union}}(d)
     \]
-      \par\vspace{-0.5em}\hfill\hyperlink{general}{\beamerbutton{$\blacktriangleright$}}
   \end{theorem}
 
   \vfill
@@ -71,6 +70,66 @@
     $\displaystyle \gap(d)\le\int_0^\infty \min\{1,\vert\hyp_d\vert e^{-2n\varepsilon^2}\}\de\varepsilon\le 2\sqrt{\frac{\log\vert\hyp_d\vert}{2n}}$
   \end{columns}
   \vfill
+  \hyperlink{first}{\beamerreturnbutton{Back}}
+\end{frame}
+
+\begin{frame}{Rademacher-Massart bound (Proof)}\hypertarget{proof RM}{}
+  {\bf Idea of proof}
+  \vfill
+  \begin{columns}[T]
+    \column{0.30\textwidth} Symmetrization technique
+    \column{0.70\textwidth}
+    $\displaystyle \gap(d)\le\expv\Big[\sup_{h\in\hyp_d}(R-\hat R_D)(h)\Big]\le 2\,\mathcal R_n(\LL)$
+  \end{columns}
+  \vfill
+  \begin{columns}[T]
+    \column{0.30\textwidth} Massart's lemma
+    \column{0.70\textwidth}
+    $\displaystyle \mathcal R_n(\LL)\le\sqrt{\frac{2\log\expv[N_D(\hyp_d)]}{n}}$
+  \end{columns}
+  \vfill
+  \begin{columns}[T]
+    \column{0.30\textwidth} Counting
+    \column{0.70\textwidth}
+    $\displaystyle N_D(\hyp_d)\le\min\{\vert\hyp_d\vert,2^n\}$
+  \end{columns}
+  \vfill
+  \hyperlink{counting1}{\beamerreturnbutton{Back}}
+\end{frame}
+
+\begin{frame}{Noise bound (Proof)}\hypertarget{proof noise}{}
+  \begin{theorem}[Noise Bound]\small
+    Let $\hyp_d$ be the decision trees under the 0-1 loss. Then, for every $d\in\N^+$,
+    \[
+    \gap(d) \le 4\sqrt{\frac{R^*_{\hyp_d}\, L_d}{n}} + 20\,\frac{L_d}{n}
+    %\eqqcolon \bound_{\text{Noise}}(d)
+    \]
+    with $R^*_{\hyp_d} = R(h_b) = \min_{h\in\hyp_d} R(h)$ and $L_d = \log\big(4\min\{\vert\hyp_d\vert, 2^{2n}\}\big)+1$
+  \end{theorem}
+
+    \vfill
+  {\bf Idea of proof}\small
+  \vfill
+  \begin{columns}[T]
+    \column{0.42\textwidth} Relative deviation (Chebyshev's ineq)
+    \column{0.58\textwidth}
+    $\displaystyle \Pr\big[\exists h: (R-\hat R_D)(h)>\varepsilon\sqrt{R(h)}\big]\le 2\Pi_{2n}(\hyp)e^{-n\varepsilon^2/16}$
+  \end{columns}
+  \vfill
+  \begin{columns}[T]
+    \column{0.42\textwidth} Bernstein's inequality
+    \column{0.58\textwidth}
+    $\displaystyle \hat R_D(h_b)\le R^*_\hyp+\sqrt{\frac{2R^*_\hyp\log(2/\delta)}{n}}+\frac{2\log(2/\delta)}{3n}$
+  \end{columns}
+  \vfill
+  \begin{columns}[T]
+    \column{0.42\textwidth} \alt<1>{Definition of ERM}{\color{red}Definition of ERM}
+    \column{0.58\textwidth}
+    $\displaystyle \hat R_D(\hat h_D)\le\hat R_D(h_b)$
+  \end{columns}
+  \pause
+  \vfill
+  \hyperlink{noise}{\beamerreturnbutton{Back}}
 \end{frame}
 
 \begin{frame}{General statements of the results}\hypertarget{general}{}
