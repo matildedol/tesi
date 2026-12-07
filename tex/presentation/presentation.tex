@@ -177,6 +177,29 @@
   }
 \end{frame}
 
+\begin{frame}{Experimental design}
+  Support. $\X$ is a discretization of $[0,10]$ into $N$ points, with {\color{bordeaux} $N\approx \infty$}
+  \vfill
+  Sampling. $x \xleftarrow{unif} \X, \quad y \leftarrow \sgn (f^*(x) + \sigma \varepsilon), \, \varepsilon\sim\mathcal{N}(0,1)$
+  \vfill
+  \vfill
+  \begin{block}{Experiment}
+  \begin{algorithmic}[1]
+    \State Generate test set $D_{test}$ with $n_{test}=200{,}000$
+    \For{$d = 1,\ldots,30$}
+      \For{$t = 1,\ldots,T=100$}
+        \State Generate train set $D_t$ with $n = 500$
+        \State Fit {DecisionTreeClassifier} with depth at most $d$ on $D_t$
+        \State $\emp_t(d) \gets \hat R_{D_t}(\hat h_{D_t,d})$, \quad $\tr_t(d) \gets \hat R_{D_{test}}(\hat h_{D_t,d})$
+        \State $\gap_t(d) \gets \tr_t(d) - \emp_t(d)$
+      \EndFor
+      \State Average $\emp_t(d),\ \tr_t(d),\ \gap_t(d)$ over $t=1,\ldots,T$
+    \EndFor
+  \end{algorithmic}
+  \end{block}
+  \vfill
+\end{frame}
+
 
 \section{Results}
 \begin{frame}[plain,noframenumbering]{Outline}
@@ -213,29 +236,6 @@
     \column{0.58\textwidth}
     $\displaystyle \gap(d)\le\int_0^\infty \min\{1,\vert\hyp_d\vert e^{-2n\varepsilon^2}\}\de\varepsilon\le 2\sqrt{\frac{\log\vert\hyp_d\vert}{2n}}$
   \end{columns}
-  \vfill
-\end{frame}
-
-\begin{frame}{Experimental design}
-  Support. $\X$ is a discretization of $[0,10]$ into $N$ points, with {\color{bordeaux} $N\approx \infty$}
-  \vfill
-  Sampling. $x \xleftarrow{unif} \X, \quad y \leftarrow \sgn (f^*(x) + \sigma \varepsilon), \, \varepsilon\sim\mathcal{N}(0,1)$
-  \vfill
-  \vfill
-  \begin{block}{Experiment}
-  \begin{algorithmic}[1]
-    \State Generate test set $D_{test}$ with $n_{test}=200{,}000$
-    \For{$d = 1,\ldots,30$}
-      \For{$t = 1,\ldots,T=100$}
-        \State Generate train set $D_t$ with $n = 500$
-        \State Fit {DecisionTreeClassifier} with depth at most $d$ on $D_t$
-        \State $\emp_t(d) \gets \hat R_{D_t}(\hat h_{D_t,d})$, \quad $\tr_t(d) \gets \hat R_{D_{test}}(\hat h_{D_t,d})$
-        \State $\gap_t(d) \gets \tr_t(d) - \emp_t(d)$
-      \EndFor
-      \State Average $\emp_t(d),\ \tr_t(d),\ \gap_t(d)$ over $t=1,\ldots,T$
-    \EndFor
-  \end{algorithmic}
-  \end{block}
   \vfill
 \end{frame}
 
@@ -369,6 +369,7 @@
 %     \item is sensitive to noise
 %   \end{itemize}
 % \end{frame}
+
 \begin{frame}{A look ahead}
   Main limitations:
   \begin{enumerate}
@@ -391,70 +392,8 @@
 \end{frame}
 
 \appendix
+\include{appendix.tex}
 
-\begin{frame}{Computing the cardinality of the hypothesis class}
-  We want to count the functions represented by decision trees with arbitrary thresholding rule and depth at most $d$ before seeing the data. 
-  \\
 
-  \begin{fact}[Upper bound]\label{fact: cardN}
-    Let $\hyp \subseteq \{h:\X \to \{\pm 1\}\}$ be an hypothesis class and let $\vert \X\vert = N$. Then
-    \[\vert\hyp\vert \le 2^N\]
-    because there are $2^N$ possible binary classifications of the observations in $\X$.
-  \end{fact}
-
-  Moreover, recalling that $\hyp_d$ is the class of piecewise constant functions with at most $2^d$ or $N$ contiguous blocks,
-
-  \begin{equation}\label{eq: card Hd}
-    \vert \hyp_d\vert = 2 \sum_{j = 0}^{\min\{2^d -1, N-1\}}\binom{N-1}{j}
-  \end{equation}
-\end{frame}
-
-\begin{frame}{Proof}
-  The functions in $\hyp_d$ are piecewise constant functions $h:\X\to\{\pm 1\}$ with at most $2^d$ contiguous blocks.
-  \\~\\
-
-  Take a function with $r$ blocks.
-  This is determined by the label in the first block ($2$ options) and the positions of the $r-1$ thresholds, which are chosen among $N-1$ possibilities. Hence, there are $\binom{N-1}{r-1}$ possible choices. Summing over $r=1,\ldots, 2^d$ and imposing $r\le N$ by Fact~\ref{fact: cardN} yields~(\ref{eq: card Hd}).
-\end{frame}
-
-\begin{frame}{Log form}
-  When $N \le 2^d$, 
-  \[
-  2 \sum_{j = 0}^{ N-1}\binom{N-1}{j} = 2^N
-  \] 
-  When $2^d \le N$, Stirling approximation 
-  \[
-  \log \vert\hyp_d\vert \approx (2^d -1) \log\frac{eN}{2^d}.
-  \]
-  Thus,
-  \begin{equation}\label{eq: log Hd}
-  \log \vert\hyp_d\vert \approx \min \left((2^d -1) \log\frac{eN}{2^d}, N\log 2\right)
-  \end{equation}
-\end{frame}
-
-\begin{frame}{General statements of the results}\hypertarget{general}{}
-  \small
-  \begin{theorem}[Union bound]
-    Let $\ell$ be a loss bounded by $M$. Then
-    $\displaystyle 0\le\expv\big[(R-\hat R_D)(\hat h_D)\big]\le 2M\sqrt{\frac{\log\card}{2n}}$
-    \hfill\hyperlink{first}{\beamerreturnbutton{Back}}
-  \end{theorem}
-  \vfill
-  \begin{theorem}[Rademacher and Massart bound]\hypertarget{generalRM}{}
-    Let $\ell$ be the zero-one loss. Then
-    $\displaystyle \expv\big[(R-\hat R_D)(\hat h_D)\big]\le \min\Big\{2\sqrt{\tfrac{2\log\card}{n}},\,2\sqrt{2\log 2}\Big\}$
-    \hfill\hyperlink{counting1}{\beamerreturnbutton{Back}}
-  \end{theorem}
-  \vfill
-  \begin{theorem}[Noise and approximation error bound]\hypertarget{generalN}{}
-    Let $\ell$ be the zero-one loss, $R^*$ the Bayes risk and $A_\hyp$ the approximation error of $\hyp$. Then \hfill\hyperlink{noise}{\beamerreturnbutton{Back}}
-    \[
-    \begin{aligned}
-    \expv\big[(R-\hat R_D)(\hat h_D)\big]\le\min\Big\{&4\sqrt{\tfrac{(R^*+A_\hyp)(\log(4\card)+1)}{n}}+20\,\tfrac{\log(4\card)+1}{n},\\
-    &4\sqrt{\tfrac{(R^*+A_\hyp)((2n+2)\log 2+1)}{n}}+20\,\tfrac{(2n+2)\log 2+1}{n}\Big\}
-    \end{aligned}
-    \]
-  \end{theorem}
-\end{frame}
 
 \end{document}
